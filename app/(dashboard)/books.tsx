@@ -1,0 +1,76 @@
+import { StyleSheet, FlatList, Pressable } from "react-native";
+import { useBooks } from "../../hooks/useBooks";
+import { Colors } from "../../constants/Colors";
+import { useRouter } from "expo-router/build/exports";
+
+import Spacer from "../../components/Spacer";
+import ThemedView from "../../components/ThemedView";
+import ThemedText from "../../components/ThemedText";
+import ThemedCard from "../../components/ThemedCard";
+
+const Books = () => {
+  const { books } = useBooks();
+  const router = useRouter();
+
+  return (
+    <ThemedView style={styles.container} safe={true}>
+      <ThemedText style={styles.heading} title={true}>
+        Your Reading List
+      </ThemedText>
+      <Spacer />
+      <FlatList
+        data={books}
+        keyExtractor={(item) => item.$id}
+        contentContainerStyle={styles.list}
+        renderItem={({ item }) => (
+          <Pressable onPress={() => router.push(`/books/${item.$id}`)}>
+            <ThemedCard style={styles.card}>
+              <ThemedText style={styles.title}>
+                {item.title}
+              </ThemedText>
+              <ThemedText>
+                Written by {item.author}
+              </ThemedText>
+            </ThemedCard>
+          </Pressable>
+        )}
+        contentContainerStyle={{ paddingBottom: 20 }}
+      />
+      <Spacer />
+    </ThemedView>
+  );
+}
+
+export default Books;
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    // justifyContent: "center",
+    alignItems: "center",
+  },
+  heading: {
+    fontSize: 18,
+    fontWeight: "bold",
+    textAlign: "center",
+    marginBottom: 10,
+  },
+  list:{
+    marginTop: 10,
+  },
+  card: {
+    width: "90%",
+    marginHorizontal: "5%",
+    marginVertical: 10,
+    padding: 10,
+    paddingLeft: 14,
+    borderLeftColor: Colors.primary,
+    borderLeftWidth: 4,
+    marginBottom: 10,
+  },
+  title: {
+    fontSize: 18,
+    fontWeight: "bold",
+    marginBottom: 10,
+  },
+});
